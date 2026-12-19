@@ -1,0 +1,18 @@
+{
+  "name": "welink-npu-notify",
+  "version": "1.1.0",
+  "description": "仅在 101/103 本人有效预约发生实际 NPU 冲突时，通过 welink-cli 单聊通知已核实的占用人。",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "WeLink 预约冲突通知",
+    "shortDescription": "核实 101/103 预约、进程和工号，按预约去重通知",
+    "defaultPrompt": [
+      "预览我在 101/103 上的预约冲突通知。",
+      "如果我的有效预约被占用，核实后用 WeLink 通知实际占用人。"
+    ],
+    "logo": "./skills/notify-npu-conflict/assets/icon.png",
+    "logoDark": "./skills/notify-npu-conflict/assets/icon.png",
+    "composerIcon": "./skills/notify-npu-conflict/assets/icon.png",
+    "brandColor": "#087F8C"
+  }
+}

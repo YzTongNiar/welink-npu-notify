@@ -1,0 +1,14 @@
+{
+  "account": "a00000001",
+  "name": "示例用户",
+  "hosts": {
+    "node-101": "192.0.2.101",
+    "node-103": "192.0.2.103"
+  },
+  "port": 13703,
+  "ui_version": "a3-103-overnight-avoid-2026-12-02",
+  "datasource": "ascend-101-103-prometheus",
+  "no_proxy": [
+    "api.example.com"
+  ]
+}

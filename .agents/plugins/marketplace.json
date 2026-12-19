@@ -1,0 +1,12 @@
+{
+  "name": "ascend-notify-local",
+  "interface": { "displayName": "本机 Ascend 通知" },
+  "plugins": [
+    {
+      "name": "welink-npu-notify",
+      "source": { "source": "local", "path": "./plugins/welink-npu-notify" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_USE" },
+      "category": "Productivity"
+    }
+  ]
+}

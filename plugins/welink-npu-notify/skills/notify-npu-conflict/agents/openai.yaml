@@ -1,0 +1,6 @@
+interface:
+  display_name: "WeLink 预约冲突通知"
+  short_description: "核对 101 和 103 的有效预约，仅向已确认的占用人发送 WeLink 单聊通知"
+  default_prompt: "用 $welink-npu-notify:notify-npu-conflict 预览我的 101/103 预约冲突通知。"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
