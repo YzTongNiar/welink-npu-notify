@@ -1,13 +1,13 @@
 {
   "name": "welink-npu-notify",
   "version": "1.1.0",
-  "description": "仅在 101/103 本人有效预约发生实际 NPU 冲突时，通过 welink-cli 单聊通知已核实的占用人。",
+  "description": "配合 Ascend 资源池预约客户端使用的 Codex 插件。核对有效预约和 NPU 进程，按你的指令通过 WeLink 单聊通知实际占用人。",
   "skills": "./skills/",
   "interface": {
     "displayName": "WeLink 预约冲突通知",
-    "shortDescription": "核实 101/103 预约、进程和工号，按预约去重通知",
+    "shortDescription": "配合资源池预约客户端，核实 NPU 占用并通过 WeLink 提醒使用人",
     "defaultPrompt": [
-      "预览我在 101/103 上的预约冲突通知。",
+      "预览我在资源池里的 NPU 预约冲突通知。",
       "如果我的有效预约被占用，核实后用 WeLink 通知实际占用人。"
     ],
     "logo": "./skills/notify-npu-conflict/assets/icon.png",

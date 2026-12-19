@@ -2,23 +2,32 @@
   <img src="plugins/welink-npu-notify/skills/notify-npu-conflict/assets/icon.png" width="112" height="112" alt="芯片上的消息气泡与提醒红点">
 </p>
 
-<h1 align="center">WeLink 预约冲突通知</h1>
+<h1 align="center">资源池预约客户端 · WeLink 冲突通知</h1>
 
-在 Codex 里检查 Ascend 101 / 103 的 NPU 预约。发现他人占用已生效的预约卡时，插件核实进程归属，再按你的指令通过 `welink-cli` 发送单聊提醒。
+这是与 **Ascend 资源池预约客户端（Ascend Monitor）** 配合使用的 Codex 插件。预约已生效，但卡还被别人占用时，你可以在 Codex 里核查是谁在使用，并通过 WeLink 单聊提醒对方释放资源。
+
+插件通过客户端的本地隧道读取预约和监控数据，再通过 SSH 只读核对卡上的进程。默认只预览，只有你明确要求发送时才调用 `welink-cli` 发信。
 
 ## 用法
 
-**只预览**　“检查我在 101 和 103 上的预约冲突，先给我看通知内容。”
+**只预览**　“检查我在资源池里的有效预约，先给我看冲突卡号和通知内容。”
 
-**发通知**　“如果我的 103 预约卡被别人占用，核实后用 WeLink 通知实际使用人。”
+**发通知**　“如果我预约的 NPU 还被别人占用，核实后用 WeLink 通知实际使用人。”
 
 插件会排除本人和共同使用人。发送前再次核对预约、卡号、进程启动时间和收件人工号。归属不明时暂停发送，需由操作者或管理员确认。同一预约、节点和收件人最多尝试一次。
 
 每条消息均标注“本消息由 Codex 使用 welink-cli 自动发送”。插件不读取聊天记录，不终止进程，也不停止容器。
 
+## 资源池兼容性
+
+| 资源池 | 当前支持情况 |
+| --- | --- |
+| A3（101、103，每台 16 卡） | 已接入预约查询、进程核对和通知流程。实际发信尚未验证。 |
+| A5（111、116，每台 8 卡） | 已通过客户端验证预约接口。插件尚未适配 A5，不能仅靠修改 IP 启用。 |
+
 ## 安装
 
-需要 Windows、Python 3.11+、支持插件的 Codex CLI、已登录的 WeLink CLI，以及可用的 Ascend Monitor 本地隧道和两台主机的 SSH 只读查询权限。
+先打开资源池客户端，确认能看到预约面板，并在使用期间保持连接。还需要 Windows、Python 3.11+、支持插件的 Codex CLI、已登录的 GitHub CLI 和 WeLink CLI，以及目标主机的 SSH 只读查询权限。
 
 ```powershell
 gh repo clone YzTongNiar/welink-npu-notify
